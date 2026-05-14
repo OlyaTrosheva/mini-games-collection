@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КОЛЛЕКЦИЯ МИНИ-ИГР</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header-container">
+  
+  <div class="menu-box">
+    <label for="game-select">Выбор игры:</label>
+    <select id="game-select">
+      <option value="nonogram">🧩 Нонограмма</option>
+      <option value="snake">🐍 Змейка</option>
+      <option value="tetris">🧱 Тетрис</option>
+      <option value="minesweeper">💣 Сапёр</option>
+    </select>
+  </div>
+
+  <!-- Главный заголовок по центру -->
+  <div class="title-box">
+    <span class="main-hub-title">КОЛЛЕКЦИЯ МИНИ-ИГР</span>
+    <h1> NONOGRAM</h1>
+  </div>
+
+  <button id="reset-btn">🔄 Начать заново</button>
+  </header>
+  
+<!-- ЭКРАН 1: НОНОГРАММА (Просто добавили id к твоему game-layout) -->
+<div id="nonogram-screen" class="game-layout">
+  <!-- Пустой угол на пересечении подсказок -->
+  <div class="corner"></div>
+  
+  <!-- Сюда JS вставит верхние подсказки -->
+  <div id="top-hints"></div>
+  
+  <!-- Сюда JS вставит левые подсказки -->
+  <div id="left-hints"></div>
+  
+  <!-- Наше игровое поле -->
+  <div id="grid"></div>
+</div>
+
+<!-- ЭКРАН 2: ЗМЕЙКА (Поставили рядом и изначально скрыли) -->
+<div id="snake-screen" class="hidden">
+  <div id="snake-grid"></div>
+</div>
+
+<!-- ЭКРАН 3: ТЕТРИС -->
+<div id="tetris-screen" class="hidden">
+  <div id="tetris-grid"></div>
+</div>
+
+<!-- ЭКРАН 4: САПЁР -->
+<div id="minesweeper-screen" class="hidden">
+  <div id="minesweeper-grid"></div>
+</div>
+
+<!-- Подключаем скрипт (пока js, потом настроим TS) -->
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #cdeaee;
+}
+
+.header-container {
+  grid-column: 1 / span 2; 
+  display: grid;
+  /* Делаем три колонки: под меню, под центр (500px игрового поля) и под кнопку */
+  grid-template-columns: 120px 1fr 120px;
+  align-items: center;
+  margin-top: 1px;
+/*  margin-bottom: 10px; */
+  width: 100%; 
+  max-width: 660px;
+}
+
+/* Стили для выпадающего меню слева */
+.menu-box {
+  grid-column: 1;
+  justify-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #7f8c8d;
+}
+
+#game-select {
+  padding: 6px 10px;
+  font-size: 14px;
+  border: 2px solid #7b2cbf;
+  border-radius: 6px;
+  color: #2c3e50;
+  font-weight: bold;
+  background-color: white;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Центр: надпись ХАБ + название текущей игры */
+.title-box {
+  grid-column: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-hub-title {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a29bfe;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+h1 {
+  color: #2c3e50;
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+#reset-btn {
+  grid-column: 3;
+  justify-self: end;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  background-color: #7b2cbf;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+/* Общая мега-сетка: левая часть подстраивается под контент, правая — ровно 20 колонок по 25px */
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(80px, max-content) 500px;
+  grid-template-rows: max-content 500px;
+  gap: 5px;
+  margin-top: 20px;
+}
+
+.corner {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* Верхние подсказки: жестко 20 колонок по 25px, как и само поле */
+#top-hints {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(20, 25px);
+}
+
+.top-hint-col {
+  display: flex;
+  flex-direction: column; 
+  justify-content: flex-end;
+  align-items: center;
+  width: 25px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #2c3e50;
+  /* Добавляем тонкие направляющие линии между колонками цифр сверху */
+  border-left: 2px dashed #9a9595;
+}
+
+.top-hint-col .hint-num {
+  height: 15px;
+  line-height: 15px;
+  text-align: center;
+  width: 100%;
+}
+
+/* Левые подсказки: жестко 20 строк по 25px */
+#left-hints {
+  grid-column: 1;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: repeat(20, 25px);
+}
+
+/* Убираем лишнюю левую линию у самой первой колонки подсказок */
+.top-hint-col:first-child {
+  border-left: none;
+}
+
+.left-hint-row:last-child {
+    border-bottom: none;
+}
+
+.left-hint-row {
+  display: flex;
+  flex-direction: row; 
+  justify-content: flex-end;
+  align-items: center;
+  height: 25px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #2c3e50;
+  padding-right: 15px;
+  /* Добавляем тонкую пунктирную линию ПОД каждой строкой цифр */
+  border-bottom: 2px dashed #9a9595;
+  /* Чтобы линии цифр идеально переходили в линии игрового поля: */
+  margin-bottom: 0; 
+}
+
+.left-hint-row .hint-num {
+  margin-left: 5px;
+}
+
+/* Игровое поле: центрируем и фиксируем внешнюю рамку */
+#grid {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(20, 25px);
+  grid-template-rows: repeat(20, 25px);
+  border: 2px solid #333;
+  background-color: #fff;
+  /* ЭТОТ ФОКУС СДЕЛАЕТ ВСЕ ЧЕТЫРЕ КРАЯ ОДИНАКОВО ТОЛСТЫМИ И ЧЕРНЫМИ */
+  border: none; /* Убираем старый проблемный border */
+  box-shadow: 0 0 0 1.5px #333; /* Рисуем рамку 3px снаружи, которую клетки не смогут перекрыть */
+}
+
+/* Клетка поля */
+.cell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  cursor: pointer;
+  border: 1px solid #e0e0e0;
+}
+
+/* Разделители 5х5 */
+.cell:nth-child(5n):not(:nth-child(20n)) {
+  border-right: 1.5px solid #333;
+}
+
+.cell:nth-child(n+81):nth-child(-n+100),
+.cell:nth-child(n+181):nth-child(-n+200),
+.cell:nth-child(n+281):nth-child(-n+300) {
+  border-bottom: 1.5px solid #333;
+}
+
+/* Закрашенная клетка */
+.cell.filled {
+  background-color: #7b2cbf;
+  border-color: rgba(255, 255, 255, 0.2); 
+}
+
+/* Крестик */
+.cell.crossed::before {
+  content: "×";
+  position: absolute;
+  font-size: 20px;
+  color: #7f8c8d;
+  line-height: 23px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ЗМЕЙКА */
+
+/* Сетка для Змейки (15 колонок по 25px = 375px ширины) */
+#snake-grid {
+  display: grid;
+  grid-template-columns: repeat(15, 25px);
+  grid-template-rows: repeat(20, 25px);
+  border: 1.5px solid #254b29;
+  background-color: #439447;
+  box-shadow: 0 0 0 2px #136b11;
+  /* Центрируем поле змейки на экране */
+  margin: 50px auto 0 auto; 
+}
+
+/* Базовый пиксель поля Змейки */
+.snake-cell {
+  width: 25px;
+  height: 25px;
+  border: 1.5px solid #1d7232;
+}
+
+/* Голова змейки */
+.snake-head {
+  background-color: #ee9907; /* Темно-фиолетовый */
+  border-radius: 4px;
+}
+
+/* Тело змейки */
+.snake-body {
+  background-color: #d1e91a; /* Наш фирменный фиолетовый */
+}
+
+/* Еда (яблоко) */
+.snake-food {
+  background-color: transparent;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.snake-food::before {
+  content: "🍎";
+  font-size: 20px;   
+  line-height: 25px;
+  position: absolute;
+}
